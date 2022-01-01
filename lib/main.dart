@@ -2,9 +2,15 @@ import 'package:easy_habits/presentation/main_page.dart';
 
 import 'package:flutter/material.dart';
 import 'package:easy_habits/theme.dart';
+import 'package:provider/provider.dart';
+
+import 'application/theme_service.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(ChangeNotifierProvider(
+    create: (context) => ThemeService(),
+    child: MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
@@ -12,13 +18,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'easyHabits',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.dark,
-      home: const MainPage(),
-    );
+    return Consumer<ThemeService>(builder: (context, themeService, child) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'easyHabits',
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: themeService.isDarkModeOn ? ThemeMode.dark : ThemeMode.light,
+        home: const MainPage(),
+      );
+    });
   }
 }

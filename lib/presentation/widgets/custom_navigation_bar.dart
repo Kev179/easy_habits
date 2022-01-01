@@ -1,3 +1,5 @@
+import 'package:easy_habits/presentation/settings_page.dart';
+import 'package:easy_habits/presentation/statistics_page.dart';
 import 'package:flutter/material.dart';
 
 class CustomNavigationBar extends StatelessWidget {
@@ -12,9 +14,23 @@ class CustomNavigationBar extends StatelessWidget {
           const SizedBox(
             width: 30,
           ),
-          IconButton(icon: Icon(Icons.account_box_rounded), onPressed: () {}),
+          IconButton(
+              icon: Icon(Icons.account_box_rounded),
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const StatisticsPage()));
+              }),
           Spacer(),
-          IconButton(icon: Icon(Icons.menu), onPressed: () {}),
+          IconButton(
+              icon: Icon(Icons.menu),
+              onPressed: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const SettingsPage()));
+              }),
           const SizedBox(
             width: 30,
           )
